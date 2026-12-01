@@ -50,7 +50,8 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 .big.alt{background:#e9e4ff;box-shadow:0 5px 0 #b7abe6}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;text-align:left;font-size:16px;margin:18px 0 0;color:var(--muted)}
 .keys b{color:var(--panelInk);white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+@media (max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stats div{background:rgba(127,214,255,.25);border-radius:14px;padding:10px 4px}
 .stats span{display:block;font-size:13px;color:var(--muted)}
 .stats strong{font-size:22px;font-variant-numeric:tabular-nums}
@@ -58,12 +59,36 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #joyKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 3px 0 rgba(43,27,82,.3)}
 #jumpBtn{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 30px);width:96px;height:96px;border-radius:50%;border:4px solid #fff;background:var(--pink);color:#fff;font:700 18px 'Fredoka',sans-serif;box-shadow:0 6px 0 #b0185f;z-index:6;display:none;touch-action:none}
 #jumpBtn.on{transform:translateY(4px);box-shadow:0 2px 0 #b0185f}
-#diveBtn{position:fixed;right:calc(max(24px,env(safe-area-inset-right,0px)) + 106px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:#8f5cff;color:#fff;font:700 12px 'Fredoka',sans-serif;box-shadow:0 5px 0 #5b2fc4;z-index:6;display:none;touch-action:none}
+#diveBtn{position:fixed;right:calc(max(24px,env(safe-area-inset-right,0px)) + 106px);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:#8f5cff;color:#fff;font:700 11px 'Fredoka',sans-serif;letter-spacing:-.02em;padding:0;box-shadow:0 5px 0 #5b2fc4;z-index:6;display:none;touch-action:none}
 #diveBtn.on{transform:translateY(4px);box-shadow:0 1px 0 #5b2fc4}
 #hint{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);color:#fff;font-weight:600;font-size:14px;text-shadow:0 2px 0 rgba(43,27,82,.6);pointer-events:none;z-index:5}
 .touch #hint{display:none}
 .touch #jumpBtn,.touch #diveBtn{display:block}
 [hidden]{display:none!important}
+.qcard{width:min(560px,100%);text-align:left}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{color:#2b1b52;border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.qnum{color:var(--muted);font-size:14px;font-weight:600}
+.qtext{font-size:clamp(18px,4.6vw,21px);font-weight:600;line-height:1.35;margin:14px 0}
+.qopts{display:grid;gap:8px}
+.qopt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid rgba(127,214,255,.7);background:transparent;color:var(--panelInk);border-radius:14px;padding:10px 12px;font:600 17px 'Fredoka',sans-serif;cursor:pointer;min-height:50px;width:100%}
+.qopt:hover:not(:disabled){background:rgba(127,214,255,.15)}
+.qopt b{flex:none;width:30px;height:30px;border-radius:50%;background:#7fd6ff;color:#2b1b52;display:grid;place-items:center;font-size:15px}
+.qopt:disabled{cursor:default}
+.qopt.ok{background:#dcffd2;border-color:#43b52f;color:#173f10}.qopt.ok b{background:#43b52f;color:#fff}
+.qopt.bad{background:#ffe1ea;border-color:#ff5f8f;color:#5e0f2a}.qopt.bad b{background:#ff5f8f;color:#fff}
+.qfeed{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:16px;line-height:1.45}
+.qfeed p{margin:6px 0 0}
+.qfeed.ok{background:rgba(110,220,90,.18)}.qfeed.bad{background:rgba(255,95,143,.15)}
+.qbtns{display:grid;gap:4px;margin-top:4px}
+.aid{margin:0 0 12px;padding:10px 12px;border-radius:14px;background:rgba(127,214,255,.14);font-size:15px;line-height:1.4}
+.aid p{margin:4px 0}
+.scroll{overflow-x:auto}
+.grid{border-collapse:collapse;font:700 14px ui-monospace,Menlo,Consolas,monospace;margin:6px 0}
+.grid td,.grid th{border:1px solid rgba(127,214,255,.7);padding:3px 4px;text-align:center;min-width:22px}
+.grid th{color:var(--muted);font-weight:600}
+.grid tr.hl td{background:rgba(255,210,63,.32)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.08em;background:rgba(255,210,63,.38);padding:1px 6px;border-radius:6px;white-space:nowrap}
 @media (max-width:700px){#hint{display:none}}
 @media (max-width:440px){.lbl{display:none}.hbtn{width:40px;height:40px}#hud{gap:6px}}
 @media (max-width:600px){.pill{font-size:15px;padding:5px 10px}#timer{font-size:17px}#progress{top:calc(env(safe-area-inset-top,0px) + 60px)}}
@@ -92,10 +117,10 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="menu" class="overlay">
   <div class="card">
     <h1>Ilhas do Caos</h1>
-    <p class="sub">Ajude o Hashnaldo a atravessar as ilhas sem cair no mar.</p>
+    <p class="sub">Ajude o Hashnaldo a atravessar as ilhas e responda perguntas de criptografia pelo caminho.</p>
     <button class="big" id="playBtn">JOGAR</button>
     <p id="best" class="sub" style="margin:14px 0 0"></p>
-    <p class="sub" style="margin:4px 0 0;font-size:15px">Bata seu recorde: o fantasma da sua melhor corrida corre junto com você.</p>
+    <p class="sub" style="margin:4px 0 0;font-size:15px">Cada checkpoint traz uma pergunta, e as esferas roxas com <b>?</b> trazem perguntas bônus. Acertar tira segundos do tempo; errar soma +5s.</p>
     <div class="keys" id="keysDesk">
       <b>WASD / setas</b><span>Mover</span>
       <b>Espaço</b><span>Pular (segure para pular mais alto)</span>
@@ -103,12 +128,27 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
       <b>Mouse</b><span>Arraste ou clique para girar a câmera; roda dá zoom</span>
       <b>R</b><span>Voltar ao último checkpoint</span>
       <b>Esc / P</b><span>Pausar</span>
+      <b>1 a 4</b><span>Responder perguntas (Enter continua)</span>
     </div>
     <div class="keys" id="keysTouch" hidden>
       <b>Lado esquerdo</b><span>Joystick para mover</span>
       <b>Lado direito</b><span>Arraste para girar a câmera</span>
       <b>Botão rosa</b><span>Pular</span>
       <b>Botão roxo</b><span>Mergulho para frente</span>
+      <b>Perguntas</b><span>Toque na resposta</span>
+    </div>
+  </div>
+</div>
+<div id="quiz" class="overlay" hidden>
+  <div class="card qcard" role="dialog" aria-labelledby="qText">
+    <div class="qhead"><span id="qCat" class="chip"></span><span id="qNum" class="qnum"></span></div>
+    <p id="qText" class="qtext"></p>
+    <div id="qAid" class="aid" hidden></div>
+    <div id="qOpts" class="qopts"></div>
+    <div id="qFeed" class="qfeed" hidden></div>
+    <div class="qbtns">
+      <button class="big alt" id="qHint">VER DICA (acerto vale −1s)</button>
+      <button class="big" id="qNext" hidden>CONTINUAR</button>
     </div>
   </div>
 </div>
@@ -131,6 +171,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
       <div><span>Tempo</span><strong id="fTime">0:00</strong></div>
       <div><span>Quedas</span><strong id="fDeaths">0</strong></div>
       <div><span>Recorde</span><strong id="fBest">-</strong></div>
+      <div><span>Acertos</span><strong id="fQuiz">0/0</strong></div>
     </div>
     <p class="sub" id="fMsg"></p>
     <button class="big" id="againBtn">JOGAR DE NOVO</button>
@@ -297,17 +338,6 @@ T.check = tex(256, (g, s) => {
   const n = 8, q = s / n;
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { g.fillStyle = (x + y) % 2 ? '#2b1b52' : '#fff'; g.fillRect(x * q, y * q, q, q); }
 }, 1);
-function signTex(text, sub) {
-  return tex(512, (g, s) => {
-    const gr = g.createLinearGradient(0, 0, 0, s); gr.addColorStop(0, '#3b2a78'); gr.addColorStop(1, '#ff4f9a');
-    g.fillStyle = gr; g.fillRect(0, 0, s, s);
-    g.fillStyle = '#ffd23f'; g.font = '700 92px Fredoka, Arial Black, sans-serif'; g.textAlign = 'center';
-    g.fillText(text, s / 2, 150);
-    g.fillStyle = '#fff'; g.font = '600 48px Fredoka, Arial, sans-serif'; g.fillText(sub, s / 2, 220);
-    for (let i = 0; i < 3; i++) { g.fillStyle = ['#7fd6ff', '#8fd65a', '#ffd23f'][i]; g.fillRect(90, 280 + i * 62, 332 - i * 60, 34); g.beginPath(); g.arc(60, 297 + i * 62, 16, 0, 7); g.fill(); }
-  }, 1);
-}
-
 // normal maps derived from each texture's brightness, so surfaces catch light
 function normalFrom(src, strength) {
   const c = src.image, w = c.width, h = c.height, d = c.getContext('2d').getImageData(0, 0, w, h).data;
@@ -354,8 +384,6 @@ const M = {
   cpPad: std({ color: '#8ff0ff', emissive: '#3ad0ff', emissiveIntensity: .4, roughness: .4 }),
   cpOn: std({ color: '#b6ff8f', emissive: '#5fe23a', emissiveIntensity: .6, roughness: .4 }),
 };
-{ const t = signTex('DEATH', 'RUN'); M.sign = std({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .45, roughness: .4 }); }
-document.fonts && document.fonts.ready.then(() => { const t = signTex('DEATH', 'RUN'); M.sign.map = t; M.sign.emissiveMap = t; M.sign.needsUpdate = true; });
 
 // world-space colour variation so repeated textures don't look tiled
 function macro(mat, code) {
@@ -599,18 +627,6 @@ function flower(x, z, color, top = 0) {
   put(G.stem, M.leaf, x, top + .15, z, { shadow: false });
   put(G.petal, m, x, top + .32, z, { shadow: false });
 }
-function sign(x, z, yaw, top = 0) {
-  const g = new THREE.Group(); g.position.set(x, top, z); g.rotation.y = yaw; scene.add(g);
-  mesh(new THREE.BoxGeometry(1.2, .3, .9), M.grey, 0, .15, 0, g);
-  mesh(new THREE.BoxGeometry(2.3, 2.8, .3), M.yellow, 0, 1.75, 0, g);
-  const scr = mesh(new THREE.PlaneGeometry(1.8, 2.2), M.sign, 0, 1.75, .16, g, false);
-  for (let i = 0; i < 18; i++) {
-    const t = i / 18, per = 2 * (2.1 + 2.6), d = t * per; let bx, by;
-    if (d < 2.1) { bx = -1.05 + d; by = 3.03; } else if (d < 4.7) { bx = 1.05; by = 3.03 - (d - 2.1); } else if (d < 6.8) { bx = 1.05 - (d - 4.7); by = .43; } else { bx = -1.05; by = .43 + (d - 6.8); }
-    g.updateMatrixWorld(); put(G.bulb, M.bulb, bx, by, .16, { parent: g, shadow: false });
-  }
-  addCol({ type: 'box', obj: stat(x, top + 1.6, z, yaw), hx: 1.15, hy: 1.6, hz: .3 });
-}
 const FLAG_GEO = (() => { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(.9, -.3); sh.lineTo(0, -.6); return new THREE.ShapeGeometry(sh); })();
 function flagPole(x, z, top = 0, color = M.flag) {
   put(G.pole, M.grey, x, top + 1.3, z);
@@ -751,7 +767,7 @@ function checkpoint(x, z, top = 0) {
 // S0 start
 islandRound(0, 0, 7);
 checkpoint(0, 2);
-sign(-4.3, 1.2, .6);
+bush(-4.6, 1.4, 1.1); flower(-3.6, 2.3, '#ff7ab6'); flower(-3.9, 2.8, '#fff27a');
 ladder(-5.2, -1.2, .9);
 crate(-3.2, 0, -3.3, .2); crate(-2.1, 0, -3.8, -.1); crate(-2.7, 1, -3.5, .5);
 fence(-5.6, 3.8, -2.4, 6.3); fence(-2.4, 6.3, 2.4, 6.3); fence(2.4, 6.3, 5.6, 3.8);
@@ -855,6 +871,26 @@ islandRound(0, -146.5, 8, FT);
   fence(-5.7, -152, -2.5, -154.2, FT); fence(-2.5, -154.2, 2.5, -154.2, FT); fence(2.5, -154.2, 5.7, -152, FT);
 }
 const FINISH_Z = -141.8, COURSE_LEN = 141.8;
+// bonus question orbs
+const orbs = [];
+{
+  const qc = document.createElement('canvas'); qc.width = qc.height = 128;
+  const drawQ = () => { const g = qc.getContext('2d'); g.clearRect(0, 0, 128, 128); g.font = '700 104px Fredoka, Arial Black, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 12; g.strokeStyle = '#3b1f8f'; g.strokeText('?', 64, 70); g.fillStyle = '#ffffff'; g.fillText('?', 64, 70); qt.needsUpdate = true; };
+  const qt = new THREE.CanvasTexture(qc); qt.colorSpace = THREE.SRGBColorSpace;
+  drawQ(); document.fonts && document.fonts.ready.then(drawQ);
+  const og = new THREE.IcosahedronGeometry(.46, 3);
+  const om = new THREE.MeshStandardMaterial({ color: '#b48cff', emissive: '#7445ff', emissiveIntensity: .9, roughness: .15, transparent: true, opacity: .8, depthWrite: false });
+  const rg = new THREE.TorusGeometry(.66, .04, 8, 48);
+  const sm = new THREE.SpriteMaterial({ map: qt, transparent: true });
+  for (const [x, z] of [[0, -3.6], [5.2, -20.5], [-2.2, -59.2], [2.2, -70.2], [-3, -113], [-1.8, -132.2]]) {
+    const g = new THREE.Group(), base = 1.3; g.position.set(x, base, z); scene.add(g);
+    const m = new THREE.Mesh(og, om); g.add(m);
+    const sp = new THREE.Sprite(sm); sp.scale.set(.6, .6, 1); g.add(sp);
+    const ring = new THREE.Mesh(rg, M.yellow); g.add(ring);
+    const o = { g, x, z, base, taken: false }; orbs.push(o);
+    updaters.push(t => { if (o.taken) return; g.position.y = base + Math.sin(t * 2.5 + x + z) * .15; ring.rotation.x = t * 1.3; ring.rotation.y = t * .9; });
+  }
+}
 // background islands
 for (let i = 0; i < 18; i++) {
   const side = i % 2 ? 1 : -1, z = 20 - i * 10 - rnd() * 6, x = side * (24 + rnd() * 26), R = 3 + rnd() * 5;
@@ -1116,6 +1152,8 @@ function sfx(k) {
   else if (k === 'dive') { tone(520, 240, .2, 'triangle', .3); noise(.15, .25, 2600); }
   else if (k === 'boing') tone(170, 640, .32, 'sine', .45);
   else if (k === 'step') noise(.05, .12, 900);
+  else if (k === 'quiz') { tone(660, 880, .14, 'triangle', .3); tone(880, 1320, .18, 'triangle', .26, .11); }
+  else if (k === 'wrong') { tone(300, 180, .22, 'triangle', .3); tone(240, 140, .3, 'triangle', .25, .14); }
 }
 
 // ---------- input ----------
@@ -1126,6 +1164,13 @@ const cam = { yaw: 0, pitch: .38, dist: 7.6, target: new THREE.Vector3(0, 1.4, 2
 function pressJump() { player.jumpBuf = .14; input.held = true; initAudio(); }
 function pressDive() { player.diveBuf = .12; }
 addEventListener('keydown', e => {
+  if (state === 'quiz') {
+    const n = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Numpad1: 0, Numpad2: 1, Numpad3: 2, Numpad4: 3 }[e.code];
+    if (n !== undefined && !e.repeat) answer(n);
+    else if ((e.code === 'Enter' || e.code === 'NumpadEnter') && quizOn && quizOn.done) closeQuiz();
+    if (e.code === 'Space' || e.code.startsWith('Arrow') || e.code === 'Enter') e.preventDefault();
+    return;
+  }
   keys[e.code] = true;
   if (e.code === 'Space') { if (!e.repeat) pressJump(); e.preventDefault(); }
   if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE') && !e.repeat) pressDive();
@@ -1192,6 +1237,124 @@ $('optSfx').onclick = () => { prefs.sfx = !prefs.sfx; savePrefs(); applyPrefs();
 $('optGhost').onclick = () => { prefs.ghost = !prefs.ghost; savePrefs(); applyPrefs(); };
 applyPrefs();
 
+// ---------- cryptography quiz ----------
+// o[0] is always the right answer; options are shuffled when shown. `text` renders as code.
+const QUIZ = [
+  { c: 'Conceitos', q: 'O que é criptografia?', o: ['Transformar uma mensagem para que só quem tem a chave consiga lê-la', 'Esconder que uma mensagem existe', 'Compactar arquivos para ocupar menos espaço', 'Apagar mensagens depois de lidas'], e: 'Criptografia deixa a mensagem ilegível para quem não tem a chave. Esconder a existência da mensagem é outra coisa: esteganografia.' },
+  { c: 'Conceitos', q: 'Como se chama a mensagem original, antes de ser cifrada?', o: ['Texto claro', 'Texto cifrado', 'Chave', 'Algoritmo'], e: 'Texto claro (ou texto plano) é a mensagem legível. Depois de cifrada, ela vira texto cifrado.' },
+  { c: 'Conceitos', q: 'Na cifra de César, qual é a chave?', o: ['O número de posições do deslocamento', 'O alfabeto usado', 'A primeira letra da mensagem', 'O tamanho da mensagem'], e: 'A chave é a informação secreta que configura a cifra. Na César, é o deslocamento (Júlio César usava 3).' },
+  { c: 'Conceitos', q: 'Descobrir o conteúdo de uma mensagem cifrada sem conhecer a chave é chamado de:', o: ['Criptoanálise', 'Esteganografia', 'Cifragem', 'Compressão'], e: 'Criptoanálise é o estudo de como quebrar cifras sem ter a chave.' },
+  { c: 'Conceitos', q: 'Na criptografia simétrica:', o: ['A mesma chave cifra e decifra', 'Cada pessoa tem uma chave pública e uma privada', 'Não existe chave', 'A mensagem é escondida dentro de uma imagem'], e: 'Simétrica: uma única chave compartilhada. Na César, quem cifra e quem decifra usam o mesmo deslocamento.' },
+  { c: 'Conceitos', q: 'Na criptografia assimétrica, para mandar uma mensagem secreta para a Ana, você cifra com:', o: ['A chave pública da Ana', 'A chave privada da Ana', 'A sua chave privada', 'Nenhuma chave'], e: 'Qualquer pessoa pode cifrar com a chave pública da Ana, mas só a chave privada dela consegue decifrar.' },
+  { c: 'Conceitos', q: 'Testar todas as chaves possíveis até achar a certa é um ataque de:', o: ['Força bruta', 'Análise de frequência', 'Esteganografia', 'Transposição'], e: 'Força bruta funciona muito bem contra cifras com poucas chaves, como a César (só 25).' },
+  { c: 'Conceitos', q: 'Qual técnica quebra cifras de substituição simples contando as letras que mais aparecem?', o: ['Análise de frequência', 'Força bruta', 'Esteganografia', 'Cifra de cerca'], e: 'Cada idioma tem letras muito mais comuns. Em português, A e E são as campeãs, então os símbolos mais frequentes no texto cifrado provavelmente são elas.' },
+  { c: 'Conceitos', q: 'Numa cifra de transposição:', o: ['As letras mudam de posição, mas continuam as mesmas', 'Cada letra é trocada por outra', 'Cada letra vira um par de números', 'A mensagem é escondida numa imagem'], e: 'Transposição embaralha a ordem (como a cifra de cerca). Substituição troca as letras (como César e Atbash).' },
+  { c: 'Conceitos', q: 'Qual destas é uma cifra de substituição?', o: ['Atbash', 'Cifra de cerca', 'Esteganografia', 'Embaralhar a ordem das letras'], e: 'Atbash troca cada letra pela sua "espelhada" no alfabeto. A cifra de cerca só muda as letras de lugar.' },
+  { c: 'Cifra de César', q: 'Na cifra de César com deslocamento 3, a letra A vira:', o: ['D', 'C', 'X', 'B'], e: 'Cada letra anda 3 posições: A → B → C → D.', aid: 'caesar:3' },
+  { c: 'Cifra de César', q: 'Cifre `GATO` com a cifra de César, deslocamento 3.', o: ['`JDWR`', '`HBUP`', '`DXQL`', '`JDXR`'], e: 'G→J, A→D, T→W, O→R. Resultado: `JDWR`.', aid: 'caesar:3' },
+  { c: 'Cifra de César', q: 'Decifre `FDVD` (cifra de César, deslocamento 3).', o: ['`CASA`', '`GATO`', '`BOLA`', '`IGYG`'], e: 'Volte 3 posições em cada letra: F→C, D→A, V→S, D→A. Resultado: `CASA`.', aid: 'caesar:3' },
+  { c: 'Cifra de César', q: 'Com deslocamento 3, a letra Y vira:', o: ['B', 'A', 'Z', 'V'], e: 'O alfabeto dá a volta: Y → Z → A → B.', aid: 'caesar:3' },
+  { c: 'Cifra de César', q: 'Quantas chaves úteis existem na cifra de César com 26 letras?', o: ['25', '26', '3', 'Infinitas'], e: 'Deslocamentos de 1 a 25. O deslocamento 26 dá a volta inteira e deixa o texto igual, por isso é fácil testar todas.' },
+  { c: 'Cifra de César', q: 'Com deslocamento 1, a palavra `HAL` vira:', o: ['`IBM`', '`GZK`', '`IBN`', '`HBM`'], e: 'H→I, A→B, L→M. Curiosidade: HAL é o computador do filme "2001: Uma Odisseia no Espaço", e fica a uma letra de IBM.', aid: 'caesar:1' },
+  { c: 'Cifra de César', q: 'Aplicar ROT13 (César com deslocamento 13) duas vezes seguidas resulta em:', o: ['O texto original', 'Um texto duas vezes mais seguro', 'Um texto em Atbash', 'Um texto impossível de decifrar'], e: '13 + 13 = 26, uma volta completa no alfabeto. Por isso o ROT13 cifra e decifra com a mesma operação.' },
+  { c: 'Cifra de César', q: 'A cifra de César é uma cifra de:', o: ['Substituição', 'Transposição', 'Esteganografia', 'Chave pública'], e: 'Cada letra é substituída por outra, sempre com o mesmo deslocamento.' },
+  { c: 'Quadrado de Políbio', q: 'No quadrado de Políbio, cada letra vira:', o: ['Um par de números: linha e coluna', 'Outra letra do alfabeto', 'Um desenho', 'Pontos e traços'], e: 'As letras ficam numa grade 5×5. A é 11 (linha 1, coluna 1), B é 12, e assim por diante.', aid: 'polybius' },
+  { c: 'Quadrado de Políbio', q: 'No quadrado de Políbio, a letra A é:', o: ['11', '12', '01', '55'], e: 'A fica na linha 1, coluna 1.', aid: 'polybius' },
+  { c: 'Quadrado de Políbio', q: 'Cifre `SOL` com o quadrado de Políbio (linha e coluna).', o: ['`43 34 31`', '`34 43 13`', '`43 35 31`', '`33 34 31`'], e: 'S está na linha 4, coluna 3 (43). O é 34 e L é 31.', aid: 'polybius' },
+  { c: 'Quadrado de Políbio', q: 'Decifre `12 34 31 11` com o quadrado de Políbio.', o: ['`BOLA`', '`BALA`', '`COLA`', '`BOLO`'], e: '12 = B, 34 = O, 31 = L, 11 = A.', aid: 'polybius' },
+  { c: 'Quadrado de Políbio', q: 'Por que o quadrado de Políbio clássico junta I e J na mesma casa?', o: ['A grade 5×5 tem 25 casas e o alfabeto tem 26 letras', 'Porque I e J são vogais', 'Para deixar a cifra mais difícil', 'Porque o J não é usado em nenhuma língua'], e: '5 × 5 = 25 casas. Juntar I e J resolve a letra que sobra.', aid: 'polybius' },
+  { c: 'Quadrado de Políbio', q: 'Quem foi Políbio, que deu nome ao quadrado?', o: ['Um historiador grego', 'Um imperador romano', 'Um matemático árabe', 'Um espião inglês'], e: 'Políbio foi um historiador grego do século II a.C. que descreveu um sistema de sinais usando essa grade.' },
+  { c: 'Esteganografia', q: 'O que é esteganografia?', o: ['Esconder a existência de uma mensagem', 'Trocar cada letra por outra', 'Escrever as letras em zigue-zague', 'Quebrar uma cifra sem a chave'], e: 'Na esteganografia ninguém percebe que há uma mensagem. Na criptografia, todos veem a mensagem, mas não conseguem lê-la.' },
+  { c: 'Esteganografia', q: 'Qual destes é um exemplo de esteganografia?', o: ['Esconder um texto nos pixels de uma foto', 'Trocar cada letra pela seguinte do alfabeto', 'Escrever a mensagem em zigue-zague', 'Usar uma grade 5×5 de letras'], e: 'Alterar levemente os bits dos pixels esconde dados sem mudar a foto de forma visível. As outras opções são cifras.' },
+  { c: 'Esteganografia', q: 'Escrever com suco de limão, que só aparece quando o papel é aquecido, é um exemplo de:', o: ['Esteganografia', 'Cifra de César', 'Cifra de Atbash', 'Criptoanálise'], e: 'A tinta invisível esconde que existe uma mensagem: a ideia central da esteganografia.' },
+  { c: 'Esteganografia', q: 'Na frase "Sempre Olhe Lá", as iniciais escondem uma palavra. Qual?', o: ['`SOL`', '`SAL`', '`OLA`', '`LUZ`'], e: 'Usar as primeiras letras para esconder uma mensagem é um acróstico, uma forma simples de esteganografia.' },
+  { c: 'Esteganografia', q: 'Qual a principal diferença entre criptografia e esteganografia?', o: ['Criptografia deixa a mensagem ilegível; esteganografia esconde que ela existe', 'São a mesma coisa', 'Esteganografia sempre usa números', 'Criptografia só funciona com imagens'], e: 'Dá até para combinar as duas: cifrar a mensagem e depois escondê-la dentro de uma imagem.' },
+  { c: 'Cifra de cerca', q: 'A cifra de cerca (rail fence) é uma cifra de:', o: ['Transposição', 'Substituição', 'Esteganografia', 'Chave pública'], e: 'Ela não troca letras: escreve a mensagem em zigue-zague e lê linha por linha, mudando só a ordem.', aid: 'rail' },
+  { c: 'Cifra de cerca', q: 'Cifre `ATAQUE` com a cifra de cerca de 2 trilhos.', o: ['`AAUTQE`', '`TQEAAU`', '`EUQATA`', '`ATQAUE`'], e: 'Em zigue-zague, a linha de cima fica A, A, U e a de baixo T, Q, E. Juntando: `AAUTQE`.', aid: 'rail' },
+  { c: 'Cifra de cerca', q: 'Decifre `CSAA` (cifra de cerca, 2 trilhos).', o: ['`CASA`', '`CAAS`', '`SACA`', '`ASAC`'], e: 'A primeira metade (C, S) é a linha de cima e a segunda (A, A) a de baixo. Alternando entre elas: C, A, S, A.', aid: 'rail' },
+  { c: 'Cifra de cerca', q: 'Na cifra de cerca, qual é a chave?', o: ['O número de trilhos (linhas)', 'O deslocamento de cada letra', 'Uma palavra secreta', 'A primeira letra'], e: 'Mudando o número de trilhos, o zigue-zague muda e o texto cifrado também.', aid: 'rail' },
+  { c: 'Cifra de Atbash', q: 'Na cifra de Atbash, a letra A vira:', o: ['Z', 'B', 'N', 'D'], e: 'O alfabeto é espelhado: A↔Z, B↔Y, C↔X, e assim por diante.', aid: 'atbash' },
+  { c: 'Cifra de Atbash', q: 'Cifre `SOL` com Atbash.', o: ['`HLO`', '`VRO`', '`TPM`', '`HOL`'], e: 'S↔H, O↔L, L↔O. Resultado: `HLO`.', aid: 'atbash' },
+  { c: 'Cifra de Atbash', q: 'Decifre `ZNLI` com Atbash.', o: ['`AMOR`', '`AMAR`', '`ROMA`', '`MORA`'], e: 'Z↔A, N↔M, L↔O, I↔R. Resultado: `AMOR`.', aid: 'atbash' },
+  { c: 'Cifra de Atbash', q: 'O que acontece se você aplicar Atbash duas vezes?', o: ['Volta ao texto original', 'Vira uma cifra de César', 'O texto fica duas vezes mais seguro', 'Vira esteganografia'], e: 'Espelhar duas vezes desfaz o espelho. A mesma operação cifra e decifra.', aid: 'atbash' },
+  { c: 'Cifra de Atbash', q: 'A cifra de Atbash foi criada originalmente para qual alfabeto?', o: ['Hebraico', 'Grego', 'Latino', 'Japonês'], e: 'O nome vem das letras hebraicas álef, tav, bet e shin: a primeira troca com a última, a segunda com a penúltima.' },
+];
+const QCOL = { 'Conceitos': '#d4c2ff', 'Cifra de César': '#ffd23f', 'Quadrado de Políbio': '#a8e6ff', 'Esteganografia': '#b1ee9c', 'Cifra de cerca': '#ffc49a', 'Cifra de Atbash': '#ffbdd5' };
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+let qPool = [], quizOn = null, adj = 0, qAsked = 0, qRight = 0, pendingQuiz = null;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function nextQuestion() { if (!qPool.length) qPool = shuffle(QUIZ.map((_, i) => i)); return QUIZ[qPool.pop()]; }
+function richText(el, txt) {
+  el.textContent = '';
+  txt.split('`').forEach((part, i) => {
+    if (!part) return;
+    if (i % 2) { const sp = document.createElement('span'); sp.className = 'code'; sp.textContent = part; el.appendChild(sp); }
+    else el.appendChild(document.createTextNode(part));
+  });
+}
+const cells = (arr, f = c => c) => arr.map(c => `<td>${f(c)}</td>`).join('');
+function aidHTML(aid) {
+  if (aid.startsWith('caesar')) {
+    const n = +aid.split(':')[1];
+    return `<p>Deslocamento ${n}: cada letra de cima vira a de baixo.</p><div class="scroll"><table class="grid"><tr>${cells([...ABC])}</tr><tr class="hl">${cells([...ABC].map((_, i) => ABC[(i + n) % 26]))}</tr></table></div>`;
+  }
+  if (aid === 'polybius') {
+    const rows = ['ABCDE', 'FGHIK', 'LMNOP', 'QRSTU', 'VWXYZ'];
+    return `<p>Leia a linha e depois a coluna. I e J dividem a casa 24.</p><table class="grid"><tr><th></th>${[1, 2, 3, 4, 5].map(n => `<th>${n}</th>`).join('')}</tr>${rows.map((r, i) => `<tr><th>${i + 1}</th>${cells([...r], c => c === 'I' ? 'I/J' : c)}</tr>`).join('')}</table>`;
+  }
+  if (aid === 'atbash') return `<p>O alfabeto espelhado: cada letra troca com a de baixo, e vice-versa.</p><div class="scroll"><table class="grid"><tr>${cells([...ABC.slice(0, 13)])}</tr><tr class="hl">${cells([...ABC.slice(0, 13)].map((_, i) => ABC[25 - i]))}</tr></table></div>`;
+  if (aid === 'rail') {
+    const w = 'SEGREDO';
+    return `<p>Exemplo com 2 trilhos: escreva em zigue-zague e depois leia linha por linha.</p><div class="scroll"><table class="grid"><tr>${cells([...w].map((c, i) => i % 2 ? '' : c))}</tr><tr class="hl">${cells([...w].map((c, i) => i % 2 ? c : ''))}</tr></table></div><p><span class="code">SGEO</span> + <span class="code">ERD</span> = <span class="code">SGEOERD</span></p>`;
+  }
+  return '';
+}
+function openQuiz(src) {
+  const q = nextQuestion();
+  quizOn = { q, hint: false, done: false, t0: performance.now(), order: shuffle(q.o.map((_, i) => i)) };
+  qAsked++; state = 'quiz';
+  if (document.pointerLockElement) document.exitPointerLock();
+  $('qCat').textContent = q.c; $('qCat').style.background = QCOL[q.c] || '#ffd23f';
+  $('qNum').textContent = src + ' · pergunta ' + qAsked;
+  richText($('qText'), q.q);
+  const aid = $('qAid'); aid.hidden = true; aid.innerHTML = q.aid ? aidHTML(q.aid) : '';
+  $('qHint').hidden = !q.aid; $('qNext').hidden = true; $('qFeed').hidden = true;
+  const box = $('qOpts'); box.textContent = '';
+  quizOn.order.forEach((oi, k) => {
+    const b = document.createElement('button'); b.className = 'qopt';
+    const badge = document.createElement('b'); badge.textContent = k + 1;
+    const t = document.createElement('span'); richText(t, q.o[oi]);
+    b.append(badge, t); b.onclick = () => answer(k); box.appendChild(b);
+  });
+  $('quiz').hidden = false; $('quiz').querySelector('.card').scrollTop = 0;
+  sfx('quiz');
+}
+function answer(k) {
+  if (!quizOn || quizOn.done || performance.now() - quizOn.t0 < 350) return;
+  quizOn.done = true;
+  const ok = quizOn.order[k] === 0;
+  [...$('qOpts').children].forEach((b, i) => { b.disabled = true; if (quizOn.order[i] === 0) b.classList.add('ok'); else if (i === k) b.classList.add('bad'); });
+  const bonus = ok ? (quizOn.hint ? -1 : -3) : 5;
+  adj += bonus; quizOn.bonus = bonus; if (ok) qRight++;
+  const fb = $('qFeed'); fb.className = 'qfeed ' + (ok ? 'ok' : 'bad'); fb.hidden = false; fb.textContent = '';
+  const head = document.createElement('strong');
+  head.textContent = ok ? `Correto! −${-bonus}s no seu tempo.` : 'Não foi dessa vez. +5s no seu tempo.';
+  const ex = document.createElement('p'); richText(ex, quizOn.q.e);
+  fb.append(head, ex);
+  $('qHint').hidden = true; $('qNext').hidden = false; $('qNext').focus({ preventScroll: true });
+  $('qNext').scrollIntoView({ block: 'nearest' });
+  sfx(ok ? 'cp' : 'wrong');
+}
+function closeQuiz() {
+  if (!quizOn || !quizOn.done) return;
+  const b = quizOn.bonus; quizOn = null;
+  $('quiz').hidden = true; state = 'play';
+  const p = player; p.inv = 1.2; p.jumpBuf = 0; p.diveBuf = 0; input.held = false;
+  toast(b < 0 ? 'Acertou!' : 'Errou', 1.1, (b < 0 ? '−' : '+') + Math.abs(b) + 's', b < 0 ? 'good' : 'bad');
+}
+$('qHint').onclick = () => { if (!quizOn || quizOn.done) return; quizOn.hint = true; $('qAid').hidden = false; $('qHint').hidden = true; };
+$('qNext').onclick = closeQuiz;
+
 // ---------- UI ----------
 let best = null;
 try { const b = parseFloat(localStorage.getItem('ilhas-best')); if (b > 0) best = b; } catch (_) {}
@@ -1199,6 +1362,7 @@ const fmt = s => { const m = Math.floor(s / 60), r = s - m * 60; return m + ':' 
 function showBest() { $('best').textContent = best ? 'Recorde: ' + fmt(best) : ''; }
 let bestSplits = [], splits = [];
 try { const v = JSON.parse(localStorage.getItem('ilhas-splits') || '[]'); if (Array.isArray(v)) bestSplits = v; } catch (_) {}
+const totalTime = () => Math.max(0, runTime + adj);
 const fmtD = d => (d < 0 ? '−' : '+') + Math.abs(d).toFixed(2) + 's';
 showBest();
 let toastT = 0;
@@ -1211,6 +1375,8 @@ function flash() { const f = $('flash'); f.style.transition = 'none'; f.style.op
 
 function resetRun() {
   deaths = 0; runTime = 0; cpIndex = 0; splits = []; rec = []; recT = .1;
+  adj = 0; qAsked = 0; qRight = 0; pendingQuiz = null; quizOn = null; $('quiz').hidden = true;
+  orbs.forEach(o => { o.taken = false; o.g.visible = true; });
   checkpoints.forEach((c, i) => { c.pad.material = i === 0 ? M.cpOn : M.cpPad; c.flags.forEach(f => f.material = i === 0 ? M.flagOn : M.flag); });
   $('toast').classList.remove('show'); toastT = 0;
   fallTiles.forEach(resetTile);
@@ -1241,16 +1407,17 @@ $('againBtn').onclick = () => { $('finish').hidden = true; resetRun(); };
 function finish() {
   state = 'finish';
   if (document.pointerLockElement) document.exitPointerLock();
-  const prevBest = best, isRec = !best || runTime < best;
+  const total = totalTime(), prevBest = best, isRec = !best || total < best;
   const p = player; rec.push(+p.pos.x.toFixed(2), +p.pos.y.toFixed(2), +p.pos.z.toFixed(2), +angWrap(p.facing).toFixed(2));
-  splits[checkpoints.length] = runTime;
+  splits[checkpoints.length] = total;
   if (isRec) {
-    best = runTime; bestSplits = splits.slice(); ghostData = rec.slice();
+    best = total; bestSplits = splits.slice(); ghostData = rec.slice();
     try { localStorage.setItem('ilhas-best', String(best)); localStorage.setItem('ilhas-splits', JSON.stringify(bestSplits)); localStorage.setItem('ilhas-ghost', JSON.stringify(ghostData)); } catch (_) {}
   }
-  $('fTime').textContent = fmt(runTime); $('fDeaths').textContent = deaths; $('fBest').textContent = fmt(best);
-  $('fMsg').textContent = isRec ? (prevBest ? 'Novo recorde! ' + fmtD(runTime - prevBest) + ' do anterior.' : 'Primeiro recorde! Agora o fantasma corre com você.')
-    : (deaths === 0 ? 'Sem nenhuma queda. Faltaram ' + (runTime - best).toFixed(2) + 's para o recorde.' : 'Faltaram ' + (runTime - best).toFixed(2) + 's para o recorde.');
+  $('fTime').textContent = fmt(total); $('fDeaths').textContent = deaths; $('fBest').textContent = fmt(best); $('fQuiz').textContent = qRight + '/' + qAsked;
+  const quizMsg = qAsked ? ' Perguntas: ' + qRight + ' de ' + qAsked + (qRight === qAsked ? ', gabaritou!' : '.') : '';
+  $('fMsg').textContent = (isRec ? (prevBest ? 'Novo recorde! ' + fmtD(total - prevBest) + ' do anterior.' : 'Primeiro recorde! Agora o fantasma corre com você.')
+    : 'Faltaram ' + (total - best).toFixed(2) + 's para o recorde.') + quizMsg;
   sfx('finish'); burst(player.pos.clone().add(new THREE.Vector3(0, 2, 0)), 90, ['#ff4f9a', '#ffd23f', '#7fd6ff', '#8fd65a', '#b48cff'], 9, 14, 3, .35, true, .4);
   setTimeout(() => { if (state === 'finish') $('finish').hidden = false; }, 1400);
   showBest();
@@ -1380,10 +1547,18 @@ function updatePlayer(dt) {
     if (Math.hypot(p.pos.x - c.x, p.pos.z - c.z) < 2 && Math.abs(p.pos.y - c.y) < 1.5) {
       checkpoints[cpIndex].pad.material = M.cpPad; checkpoints[cpIndex].flags.forEach(f => f.material = M.flag);
       cpIndex = i; c.pad.material = M.cpOn; c.flags.forEach(f => f.material = M.flagOn);
-      splits[i] = runTime; const bs = bestSplits[i];
-      if (bs) toast('Checkpoint!', 1.8, fmt(runTime) + '  ' + fmtD(runTime - bs), runTime < bs ? 'good' : 'bad');
-      else toast('Checkpoint!', 1.6, fmt(runTime));
+      const tot = totalTime(); splits[i] = tot; const bs = bestSplits[i];
+      if (bs) toast('Checkpoint!', 1.8, fmt(tot) + '  ' + fmtD(tot - bs), tot < bs ? 'good' : 'bad');
+      else toast('Checkpoint!', 1.6, fmt(tot));
+      pendingQuiz = 'Checkpoint ' + (i + 1);
       sfx('cp'); burst(new THREE.Vector3(c.x, c.y + .5, c.z), 24, ['#8fd65a', '#ffd23f', '#ffffff'], 4, 9, 1.2, .14, true, .5);
+    }
+  }
+  for (const o of orbs) {
+    if (o.taken || pendingQuiz) continue;
+    if ((p.pos.x - o.x) ** 2 + (p.pos.z - o.z) ** 2 < 1.15 && Math.abs(p.pos.y + .8 - o.g.position.y) < 1.4) {
+      o.taken = true; o.g.visible = false; pendingQuiz = 'Esfera bônus';
+      burst(o.g.position.clone(), 20, ['#b48cff', '#ffd23f', '#ffffff'], 4, 6, .8, .12, true, .4);
     }
   }
   if (p.pos.y < W_Y - .6 && p.dead <= 0) {
@@ -1508,7 +1683,7 @@ function frame(now) {
       perfT = perfN = 0;
     }
   }
-  if (state !== 'pause') {
+  if (state !== 'pause' && state !== 'quiz') {
     const realDt = dt;
     if (hitStop > 0) { hitStop -= dt; dt *= .08; } // tiny freeze on impact
     gt += dt;
@@ -1534,6 +1709,7 @@ function frame(now) {
       while (recT >= .1) { recT -= .1; const p = player; rec.push(+p.pos.x.toFixed(2), +p.pos.y.toFixed(2), +p.pos.z.toFixed(2), +angWrap(p.facing).toFixed(2)); }
     }
     if (state !== 'menu') updatePlayer(dt);
+    if (pendingQuiz && state === 'play' && !player.dead) { const src = pendingQuiz; pendingQuiz = null; openQuiz(src); }
     animateModel(dt); updateGhost();
     for (const c of colliders) { c.prev.copy(c.obj.position); c.prevYaw = c.obj.rotation.y; }
     for (const f of flags) f.rotation.y = Math.sin(gt * 3 + f.position.z) * .25;
@@ -1546,7 +1722,7 @@ function frame(now) {
   waterMat.uniforms.uTime.value = gt;
   updateCamera(dt);
   // HUD
-  const tt = fmt(runTime), cc = (cpIndex + 1) + '/' + checkpoints.length, pr = Math.round(clamp(-player.pos.z / COURSE_LEN, 0, 1) * 400) / 4;
+  const tt = fmt(totalTime()), cc = (cpIndex + 1) + '/' + checkpoints.length, pr = Math.round(clamp(-player.pos.z / COURSE_LEN, 0, 1) * 400) / 4;
   if (tt !== hud.t) { hud.t = tt; hudEl.timer.textContent = tt; }
   if (deaths !== hud.d) { hud.d = deaths; hudEl.d.textContent = deaths; }
   if (cc !== hud.c) { hud.c = cc; hudEl.c.textContent = cc; }
