@@ -17,6 +17,10 @@ Death run em 3D jogável no navegador, no celular ou no computador. Ajude o **Ha
 
 São 5 checkpoints, com cronômetro, contador de quedas e recorde salvo no navegador.
 
+- **Fantasma do recorde:** sua melhor corrida vira um Hashnaldo translúcido que corre junto com você.
+- **Parciais:** cada checkpoint mostra quanto você está à frente ou atrás do recorde.
+- **Música e efeitos** gerados no próprio navegador, com opção de desligar no menu de pausa.
+
 ## Controles
 
 | Computador | Celular |
@@ -25,7 +29,7 @@ São 5 checkpoints, com cronômetro, contador de quedas e recorde salvo no naveg
 | Espaço: pular (segure para pular mais alto) | Botão rosa: pular |
 | Shift, E ou botão direito: mergulho para frente | Botão roxo: mergulho |
 | Mouse: girar a câmera (clique para travar), roda para zoom | Arrastar no lado direito: girar a câmera |
-| R: voltar ao checkpoint | |
+| R: voltar ao checkpoint | Botão ↺ no topo |
 | Esc ou P: pausar | Botão de pausa |
 
 ## Tecnologia
