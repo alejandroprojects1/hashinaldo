@@ -1,6 +1,6 @@
 # Ilhas do Caos
 
-Death run em 3D jogável no navegador, no celular ou no computador. Atravesse ilhas flutuantes cheias de obstáculos sem cair no mar.
+Death run em 3D jogável no navegador, no celular ou no computador. Ajude o **Hashnaldo** a atravessar ilhas flutuantes cheias de obstáculos sem cair no mar.
 
 **Jogar:** https://alejandroprojects1.github.io/hashinaldo/
 
@@ -12,8 +12,8 @@ Death run em 3D jogável no navegador, no celular ou no computador. Atravesse il
 4. Ilha dos machados pendulares
 5. Pisos que caem depois de pisar
 6. Disco giratório com barra varredora
-7. Corredor de pistões
-8. Chegada
+7. Corredor de pistões e trampolim
+8. Chegada na ilha elevada
 
 São 5 checkpoints, com cronômetro, contador de quedas e recorde salvo no navegador.
 
@@ -23,7 +23,8 @@ São 5 checkpoints, com cronômetro, contador de quedas e recorde salvo no naveg
 | --- | --- |
 | WASD ou setas: mover | Joystick no lado esquerdo da tela |
 | Espaço: pular (segure para pular mais alto) | Botão rosa: pular |
-| Mouse: girar a câmera (clique para travar) | Arrastar no lado direito: girar a câmera |
+| Shift, E ou botão direito: mergulho para frente | Botão roxo: mergulho |
+| Mouse: girar a câmera (clique para travar), roda para zoom | Arrastar no lado direito: girar a câmera |
 | R: voltar ao checkpoint | |
 | Esc ou P: pausar | Botão de pausa |
 
